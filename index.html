@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Hadiya — هدية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Noto+Naskh+Arabic:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.31.0/dist/tabler-icons.min.css"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#C9A96E;
+  --gold-light:#E8D5A3;
+  --gold-dark:#8A6A35;
+  --ink:#1A1410;
+  --ink-soft:#3D2E1E;
+  --parchment:#FBF7F0;
+  --parchment-dark:#F0E8D8;
+  --cream:#FFFDF9;
+  --text-muted:#8A7A66;
+  --border:rgba(201,169,110,0.25);
+  --radius:12px;
+  --font-display:'Cormorant Garamond',serif;
+  --font-arabic:'Noto Naskh Arabic',serif;
+  --font-body:'DM Sans',sans-serif;
+}
+html{background:var(--parchment);color:var(--ink)}
+body{font-family:var(--font-body);min-height:100vh;overflow-x:hidden}
+.ar body{font-family:var(--font-arabic)}
+
+/* Lang picker screen */
+#lang-screen{
+  position:fixed;inset:0;background:var(--ink);z-index:1000;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
+  transition:opacity 0.7s ease,transform 0.7s ease;
+}
+#lang-screen.out{opacity:0;transform:scale(1.04);pointer-events:none}
+.lang-logo{
+  font-family:var(--font-display);font-size:clamp(48px,8vw,96px);font-weight:300;
+  color:var(--gold);letter-spacing:0.08em;margin-bottom:8px;
+}
+.lang-sub{font-family:var(--font-arabic);font-size:22px;color:var(--gold-light);opacity:0.7;margin-bottom:60px}
+.lang-choices{display:flex;gap:20px}
+.lang-btn{
+  background:transparent;border:1px solid var(--gold);color:var(--gold);
+  padding:14px 48px;font-size:16px;cursor:pointer;letter-spacing:0.12em;
+  transition:all 0.3s;font-family:var(--font-body);
+}
+.lang-btn:first-child{font-family:var(--font-display);font-size:18px}
+.lang-btn:last-child{font-family:var(--font-arabic);font-size:18px}
+.lang-btn:hover{background:var(--gold);color:var(--ink)}
+
+/* Main app */
+#app{opacity:0;transition:opacity 0.6s ease;min-height:100vh}
+#app.visible{opacity:1}
+
+/* Nav */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 40px;
+  background:linear-gradient(to bottom,rgba(251,247,240,0.95),transparent);
+  backdrop-filter:blur(8px);
+}
+.nav-logo{font-family:var(--font-display);font-size:28px;font-weight:400;color:var(--ink);letter-spacing:0.06em}
+.nav-logo span{color:var(--gold)}
+.nav-lang{
+  background:transparent;border:1px solid var(--border);color:var(--text-muted);
+  padding:6px 16px;font-size:13px;cursor:pointer;letter-spacing:0.08em;
+  transition:all 0.2s;border-radius:99px;font-family:var(--font-body);
+}
+.nav-lang:hover{border-color:var(--gold);color:var(--gold)}
+
+/* Hero */
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;padding:100px 40px 60px;text-align:center;position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 0%,rgba(201,169,110,0.08) 0%,transparent 70%),
+    radial-gradient(ellipse 40% 40% at 20% 80%,rgba(201,169,110,0.05) 0%,transparent 60%);
+}
+.hero-eyebrow{
+  font-size:12px;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);
+  margin-bottom:28px;font-weight:400;
+}
+.hero-title{
+  font-family:var(--font-display);font-size:clamp(52px,9vw,120px);font-weight:300;
+  line-height:0.95;color:var(--ink);margin-bottom:32px;
+}
+.hero-title em{color:var(--gold);font-style:italic}
+.hero-desc{
+  font-size:17px;color:var(--text-muted);max-width:480px;line-height:1.7;
+  margin-bottom:52px;font-weight:300;
+}
+.hero-cta{
+  display:inline-flex;align-items:center;gap:12px;
+  background:var(--ink);color:var(--gold);
+  padding:18px 52px;font-size:15px;letter-spacing:0.1em;
+  cursor:pointer;border:none;transition:all 0.3s;font-family:var(--font-body);
+  position:relative;overflow:hidden;
+}
+.hero-cta::after{
+  content:'';position:absolute;inset:0;background:var(--gold);
+  transform:translateX(-100%);transition:transform 0.4s ease;z-index:0;
+}
+.hero-cta:hover::after{transform:translateX(0)}
+.hero-cta:hover{color:var(--ink)}
+.hero-cta *{position:relative;z-index:1}
+.scroll-hint{
+  position:absolute;bottom:40px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  color:var(--text-muted);font-size:12px;letter-spacing:0.15em;text-transform:uppercase;
+  animation:bounce 2s ease-in-out infinite;
+}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
+
+/* Overlay / Modal base */
+.overlay{
+  position:fixed;inset:0;z-index:200;
+  background:rgba(26,20,16,0.65);backdrop-filter:blur(4px);
+  display:flex;align-items:center;justify-content:center;padding:20px;
+  opacity:0;pointer-events:none;transition:opacity 0.3s;
+}
+.overlay.open{opacity:1;pointer-events:all}
+.modal{
+  background:var(--cream);max-width:600px;width:100%;max-height:90vh;
+  overflow-y:auto;position:relative;
+  transform:translateY(24px);transition:transform 0.4s ease;
+  scrollbar-width:thin;scrollbar-color:var(--border) transparent;
+}
+.overlay.open .modal{transform:translateY(0)}
+.modal-close{
+  position:absolute;top:20px;right:20px;background:none;border:none;
+  cursor:pointer;color:var(--text-muted);font-size:22px;z-index:10;
+  transition:color 0.2s;
+}
+.modal-close:hover{color:var(--ink)}
+.modal-header{padding:48px 48px 32px;border-bottom:1px solid var(--border)}
+.modal-header h2{font-family:var(--font-display);font-size:36px;font-weight:400;margin-bottom:8px}
+.modal-header p{color:var(--text-muted);font-size:15px}
+.modal-body{padding:40px 48px}
+
+/* Occasion grid */
+.occasion-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.occasion-card{
+  border:1px solid var(--border);padding:24px 16px;text-align:center;
+  cursor:pointer;transition:all 0.25s;background:var(--parchment);
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+}
+.occasion-card:hover,.occasion-card.selected{
+  border-color:var(--gold);background:var(--parchment-dark);
+}
+.occasion-card.selected{box-shadow:inset 0 0 0 1px var(--gold)}
+.occasion-icon{font-size:28px;color:var(--gold-dark)}
+.occasion-label{font-size:13px;letter-spacing:0.06em;color:var(--ink-soft);font-weight:400}
+
+/* Form */
+.form-group{margin-bottom:28px}
+.form-label{display:block;font-size:12px;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px;font-weight:400}
+.form-input,.form-textarea{
+  width:100%;background:var(--parchment);border:1px solid var(--border);
+  padding:14px 18px;font-size:15px;font-family:var(--font-body);color:var(--ink);
+  outline:none;transition:border-color 0.2s;resize:vertical;
+  border-radius:0;
+}
+.form-input:focus,.form-textarea:focus{border-color:var(--gold)}
+.form-textarea{min-height:120px;line-height:1.7}
+.anon-toggle{display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none}
+.anon-toggle input{display:none}
+.toggle-track{
+  width:40px;height:22px;background:var(--border);border-radius:11px;
+  position:relative;transition:background 0.2s;
+}
+.toggle-track::after{
+  content:'';position:absolute;width:16px;height:16px;background:white;border-radius:50%;
+  top:3px;left:3px;transition:transform 0.2s;
+}
+.anon-toggle input:checked~.toggle-track{background:var(--gold)}
+.anon-toggle input:checked~.toggle-track::after{transform:translateX(18px)}
+.toggle-label{font-size:14px;color:var(--ink-soft)}
+
+/* Steps */
+.steps{display:flex;align-items:center;gap:0;margin-bottom:40px}
+.step{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted)}
+.step.active{color:var(--gold)}
+.step.done{color:var(--text-muted)}
+.step-num{width:24px;height:24px;border-radius:50%;border:1px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0}
+.step.done .step-num{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.step-line{flex:1;height:1px;background:var(--border);margin:0 8px}
+
+/* Buttons */
+.btn{
+  display:inline-flex;align-items:center;gap:8px;padding:14px 36px;
+  font-size:14px;letter-spacing:0.1em;cursor:pointer;transition:all 0.25s;
+  font-family:var(--font-body);border:none;
+}
+.btn-primary{background:var(--ink);color:var(--gold)}
+.btn-primary:hover{background:var(--gold-dark);color:var(--parchment)}
+.btn-outline{background:transparent;border:1px solid var(--border);color:var(--ink-soft)}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+.btn-gold{background:var(--gold);color:var(--ink)}
+.btn-gold:hover{background:var(--gold-dark);color:var(--parchment)}
+.modal-actions{display:flex;justify-content:space-between;align-items:center;padding-top:24px;border-top:1px solid var(--border);margin-top:8px}
+
+/* Preview card */
+.preview-card{
+  border:1px solid var(--border);padding:40px;text-align:center;
+  background:var(--parchment);margin-bottom:32px;position:relative;overflow:hidden;
+}
+.preview-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(to right,var(--gold-dark),var(--gold),var(--gold-dark));
+}
+.preview-occasion{font-size:40px;color:var(--gold);margin-bottom:16px}
+.preview-occasion-label{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-muted);margin-bottom:24px}
+.preview-message{font-family:var(--font-display);font-size:22px;font-weight:300;font-style:italic;line-height:1.6;color:var(--ink-soft);margin-bottom:24px;max-width:400px;margin-left:auto;margin-right:auto}
+.preview-from{font-size:13px;color:var(--text-muted);letter-spacing:0.1em}
+
+/* Copy link */
+.link-box{
+  display:flex;align-items:center;gap:0;border:1px solid var(--border);
+  background:var(--parchment);overflow:hidden;
+}
+.link-text{flex:1;padding:12px 16px;font-size:13px;color:var(--text-muted);font-family:'DM Mono',monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.link-copy{
+  background:var(--ink);color:var(--gold);border:none;padding:12px 20px;
+  cursor:pointer;font-size:18px;transition:background 0.2s;
+  display:flex;align-items:center;justify-content:center;
+}
+.link-copy:hover{background:var(--gold-dark)}
+.link-copy.copied{background:var(--gold)}
+.expiry-note{font-size:13px;color:var(--text-muted);text-align:center;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:6px}
+
+/* ══════════════════════════════
+   GIFT VIEWER — full screen
+════════════════════════════════ */
+#gift-viewer{
+  position:fixed;inset:0;z-index:500;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:var(--ink);
+  opacity:0;pointer-events:none;transition:opacity 0.5s;
+  overflow:hidden;
+}
+#gift-viewer.open{opacity:1;pointer-events:all}
+
+/* Particle canvas behind */
+#particle-canvas{position:absolute;inset:0;pointer-events:none}
+
+/* Sealed envelope */
+.envelope-wrap{position:relative;cursor:pointer;z-index:2}
+.envelope{
+  width:280px;height:190px;position:relative;
+  animation:float 3s ease-in-out infinite;
+}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.env-body{
+  width:100%;height:100%;background:var(--parchment);border:1px solid var(--gold);
+  position:absolute;box-shadow:0 20px 60px rgba(0,0,0,0.5);
+}
+.env-flap{
+  position:absolute;top:0;left:0;right:0;
+  width:0;height:0;
+  border-left:140px solid transparent;border-right:140px solid transparent;
+  border-top:95px solid var(--parchment-dark);
+  transform-origin:top center;transition:transform 0.8s cubic-bezier(0.4,0,0.2,1);
+  filter:drop-shadow(0 2px 4px rgba(0,0,0,0.15));
+}
+.env-flap.open{transform:rotateX(180deg)}
+.env-seal{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:44px;height:44px;background:var(--gold);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;color:var(--ink);z-index:3;
+  box-shadow:0 2px 12px rgba(201,169,110,0.5);
+  transition:transform 0.3s,opacity 0.3s;
+}
+.env-seal.gone{transform:translate(-50%,-50%) scale(0);opacity:0}
+.env-lines{position:absolute;bottom:30px;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
+.env-lines span{height:1px;background:var(--gold);opacity:0.3}
+.env-lines span:nth-child(1){width:60%}
+.env-lines span:nth-child(2){width:45%}
+.env-hint{
+  margin-top:24px;font-size:13px;letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--gold);opacity:0.7;text-align:center;
+  animation:pulse 2s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:0.7}50%{opacity:1}}
+
+/* Gift content reveal */
+.gift-content{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:40px;z-index:3;
+  opacity:0;transform:scale(0.92);
+  transition:opacity 0.8s ease 0.3s,transform 0.8s ease 0.3s;
+  pointer-events:none;
+}
+.gift-content.reveal{opacity:1;transform:scale(1);pointer-events:all}
+.gift-occasion-art{
+  font-size:72px;color:var(--gold);margin-bottom:20px;
+  animation:sparkle 3s ease-in-out infinite;
+}
+@keyframes sparkle{0%,100%{filter:brightness(1)}50%{filter:brightness(1.3)}}
+.gift-occasion-name{
+  font-size:11px;letter-spacing:0.25em;text-transform:uppercase;
+  color:var(--gold-light);opacity:0.8;margin-bottom:32px;
+}
+.gift-card{
+  background:rgba(251,247,240,0.06);border:1px solid rgba(201,169,110,0.3);
+  max-width:520px;width:100%;padding:48px;text-align:center;
+  position:relative;
+}
+.gift-card::before,.gift-card::after{
+  content:'';position:absolute;width:20px;height:20px;border-color:var(--gold);border-style:solid;opacity:0.5;
+}
+.gift-card::before{top:12px;left:12px;border-width:1px 0 0 1px}
+.gift-card::after{bottom:12px;right:12px;border-width:0 1px 1px 0}
+.gift-message{
+  font-family:var(--font-display);font-size:clamp(22px,4vw,34px);font-weight:300;
+  font-style:italic;line-height:1.65;color:var(--parchment);margin-bottom:32px;
+}
+.gift-divider{width:60px;height:1px;background:var(--gold);opacity:0.5;margin:0 auto 24px}
+.gift-from{font-size:14px;letter-spacing:0.12em;color:var(--gold-light);opacity:0.85}
+
+/* Occasion-specific bg effects */
+.gift-viewer-bg{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+
+/* Birthday: colorful floating shapes */
+.bday-shape{
+  position:absolute;width:8px;height:8px;border-radius:50%;
+  animation:riseUp linear infinite;opacity:0.6;
+}
+@keyframes riseUp{
+  0%{transform:translateY(110vh) rotate(0deg);opacity:0.6}
+  100%{transform:translateY(-10vh) rotate(720deg);opacity:0}
+}
+
+/* Wedding: floating petals */
+.petal{
+  position:absolute;width:10px;height:16px;background:rgba(240,220,200,0.4);
+  border-radius:50% 0 50% 0;
+  animation:fallPetal linear infinite;
+}
+@keyframes fallPetal{
+  0%{transform:translateY(-5vh) rotate(0deg) translateX(0);opacity:0.7}
+  100%{transform:translateY(110vh) rotate(540deg) translateX(60px);opacity:0}
+}
+
+/* Graduation: stars */
+.grad-star{
+  position:absolute;color:var(--gold);
+  animation:twinkle ease-in-out infinite;opacity:0;font-size:18px;
+}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(0.5)}50%{opacity:0.8;transform:scale(1)}}
+
+/* New year: firework sparks handled in canvas */
+
+/* AR overrides */
+[dir="rtl"] .modal-close{right:auto;left:20px}
+[dir="rtl"] .modal-actions{flex-direction:row-reverse}
+[dir="rtl"] .steps{flex-direction:row-reverse}
+[dir="rtl"] .form-input,[dir="rtl"] .form-textarea{text-align:right}
+[dir="rtl"] .occasion-grid{direction:rtl}
+[dir="rtl"] .link-box{flex-direction:row-reverse}
+
+/* Section */
+.section{padding:120px 40px;max-width:900px;margin:0 auto}
+.section-eyebrow{font-size:11px;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
+.how-list{display:flex;flex-direction:column;gap:40px;margin-top:60px}
+.how-item{display:flex;gap:32px;align-items:flex-start}
+.how-num{font-family:var(--font-display);font-size:64px;font-weight:300;color:var(--gold);opacity:0.3;line-height:1;flex-shrink:0;width:60px}
+.how-text h3{font-family:var(--font-display);font-size:24px;font-weight:400;margin-bottom:8px}
+.how-text p{color:var(--text-muted);font-size:15px;line-height:1.7}
+
+/* Toast */
+.toast{
+  position:fixed;bottom:32px;left:50%;transform:translateX(-50%) translateY(16px);
+  background:var(--ink);color:var(--gold);padding:12px 28px;
+  font-size:14px;letter-spacing:0.06em;z-index:1000;
+  opacity:0;transition:all 0.3s;pointer-events:none;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* Responsive */
+@media(max-width:600px){
+  .occasion-grid{grid-template-columns:repeat(2,1fr)}
+  .modal-header,.modal-body{padding:32px 24px}
+  .hero{padding:80px 24px 60px}
+  nav{padding:16px 24px}
+  .how-item{flex-direction:column;gap:12px}
+  .gift-card{padding:32px 24px}
+}
+</style>
+</head>
+<body>
+
+<!-- Language picker -->
+<div id="lang-screen">
+  <div class="lang-logo">Hadiya</div>
+  <div class="lang-sub">هدية</div>
+  <div class="lang-choices">
+    <button class="lang-btn" onclick="chooseLang('en')">English</button>
+    <button class="lang-btn" onclick="chooseLang('ar')">العربية</button>
+  </div>
+</div>
+
+<!-- Main App -->
+<div id="app">
+  <nav>
+    <div class="nav-logo">H<span>a</span>diya</div>
+    <button class="nav-lang" id="nav-lang-btn" onclick="toggleLang()"></button>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-eyebrow" id="hero-eyebrow"></div>
+    <h1 class="hero-title" id="hero-title"></h1>
+    <p class="hero-desc" id="hero-desc"></p>
+    <button class="hero-cta" id="hero-cta" onclick="openGiftModal()">
+      <span id="hero-cta-text"></span>
+      <i class="ti ti-gift" aria-hidden="true"></i>
+    </button>
+    <div class="scroll-hint">
+      <span id="scroll-hint-text"></span>
+      <i class="ti ti-chevron-down" aria-hidden="true"></i>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section">
+    <div class="section-eyebrow" id="how-eyebrow"></div>
+    <div class="how-list" id="how-list"></div>
+  </section>
+</div>
+
+<!-- Gift creation overlay -->
+<div class="overlay" id="gift-overlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <button class="modal-close" onclick="closeGiftModal()" aria-label="Close"><i class="ti ti-x"></i></button>
+
+    <!-- Step 1: Occasion -->
+    <div id="step-1">
+      <div class="modal-header">
+        <div class="steps" id="steps-1"></div>
+        <h2 id="modal-step1-title"></h2>
+        <p id="modal-step1-sub"></p>
+      </div>
+      <div class="modal-body">
+        <div class="occasion-grid" id="occasion-grid"></div>
+        <div class="modal-actions">
+          <span></span>
+          <button class="btn btn-primary" onclick="goStep2()" id="btn-next-1"><span id="btn-next-1-text"></span> <i class="ti ti-arrow-right"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 2: Message & Name -->
+    <div id="step-2" style="display:none">
+      <div class="modal-header">
+        <div class="steps" id="steps-2"></div>
+        <h2 id="modal-step2-title"></h2>
+        <p id="modal-step2-sub"></p>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label" id="lbl-message"></label>
+          <textarea class="form-textarea" id="gift-message" maxlength="500" rows="5"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label" id="lbl-name"></label>
+          <input class="form-input" id="gift-name" type="text" maxlength="60"/>
+        </div>
+        <div class="form-group">
+          <label class="anon-toggle">
+            <input type="checkbox" id="gift-anon" onchange="toggleAnon()"/>
+            <span class="toggle-track"></span>
+            <span class="toggle-label" id="lbl-anon"></span>
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-outline" onclick="goStep1()"><i class="ti ti-arrow-left"></i> <span id="btn-back-2-text"></span></button>
+          <button class="btn btn-primary" onclick="goStep3()"><span id="btn-next-2-text"></span> <i class="ti ti-arrow-right"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3: Preview & Share -->
+    <div id="step-3" style="display:none">
+      <div class="modal-header">
+        <div class="steps" id="steps-3"></div>
+        <h2 id="modal-step3-title"></h2>
+        <p id="modal-step3-sub"></p>
+      </div>
+      <div class="modal-body">
+        <div class="preview-card">
+          <div class="preview-occasion" id="preview-icon"></div>
+          <div class="preview-occasion-label" id="preview-occasion-label"></div>
+          <div class="preview-message" id="preview-message"></div>
+          <div class="preview-from" id="preview-from"></div>
+        </div>
+        <div class="link-box">
+          <div class="link-text" id="share-link-text"></div>
+          <button class="link-copy" id="copy-btn" onclick="copyLink()" aria-label="Copy link"><i class="ti ti-copy"></i></button>
+        </div>
+        <div class="expiry-note">
+          <i class="ti ti-clock" style="font-size:14px" aria-hidden="true"></i>
+          <span id="expiry-note-text"></span>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-outline" onclick="goStep2()"><i class="ti ti-arrow-left"></i> <span id="btn-back-3-text"></span></button>
+          <button class="btn btn-gold" onclick="previewGift()"><i class="ti ti-eye"></i> <span id="btn-preview-text"></span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Gift Viewer (full screen) -->
+<div id="gift-viewer">
+  <canvas id="particle-canvas"></canvas>
+  <div class="gift-viewer-bg" id="viewer-bg"></div>
+
+  <!-- Sealed envelope -->
+  <div class="envelope-wrap" id="envelope-wrap" onclick="openEnvelope()">
+    <div class="envelope" aria-label="Click to open your gift">
+      <div class="env-body">
+        <div class="env-lines">
+          <span></span><span></span>
+        </div>
+      </div>
+      <div class="env-flap" id="env-flap"></div>
+      <div class="env-seal" id="env-seal"><i class="ti ti-sparkles" aria-hidden="true"></i></div>
+    </div>
+    <div class="env-hint" id="env-hint"></div>
+  </div>
+
+  <!-- Gift content -->
+  <div class="gift-content" id="gift-content">
+    <div class="gift-occasion-art" id="gift-occ-art"></div>
+    <div class="gift-occasion-name" id="gift-occ-name"></div>
+    <div class="gift-card">
+      <div class="gift-message" id="gift-msg"></div>
+      <div class="gift-divider"></div>
+      <div class="gift-from" id="gift-from-line"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ─── i18n ─────────────────────────────────────────────────────────────────────
+const T = {
+  en: {
+    dir: 'ltr',
+    navLang: 'عربي',
+    heroEyebrow: 'Send a gift that lasts',
+    heroTitle: 'Give with\nbeauty,',
+    heroTitleEm: 'intention.',
+    heroDesc: 'Craft a heartfelt digital gift, choose your occasion, set your message, and share a link — it opens like a real envelope.',
+    heroCta: 'Create a Gift',
+    scrollHint: 'Discover',
+    howEyebrow: 'How it works',
+    how: [
+      {title:'Choose an occasion', desc:'Birthday, wedding, graduation, or more — your gift takes on its own personality and animation.'},
+      {title:'Write your message', desc:'Pour your heart into a few lines. Stay anonymous or sign your name — entirely your choice.'},
+      {title:'Share the link', desc:'A unique link is generated. Your recipient opens it to find a sealed envelope, and an animated reveal.'},
+    ],
+    modalStep1Title: 'What\'s the occasion?',
+    modalStep1Sub: 'Your gift will be designed around it',
+    modalStep2Title: 'Your message',
+    modalStep2Sub: 'Make it count',
+    modalStep3Title: 'Ready to share',
+    modalStep3Sub: 'Preview or copy the link',
+    lblMessage: 'Write your message',
+    lblName: 'Your name',
+    lblAnon: 'Stay anonymous',
+    btnNext: 'Continue',
+    btnBack: 'Back',
+    btnPreview: 'Open Gift',
+    expiryNote: 'This link expires in 24 hours',
+    envHint: 'Tap to open',
+    anonymous: 'Anonymous',
+    from: 'From',
+    occasions: [
+      {id:'birthday', label:'Birthday', icon:'ti-cake'},
+      {id:'wedding', label:'Wedding', icon:'ti-rings-wedding'},
+      {id:'graduation', label:'Graduation', icon:'ti-school'},
+      {id:'newbaby', label:'New Baby', icon:'ti-heart'},
+      {id:'newyear', label:'New Year', icon:'ti-confetti'},
+      {id:'thank', label:'Thank You', icon:'ti-thumb-up'},
+    ],
+  },
+  ar: {
+    dir: 'rtl',
+    navLang: 'English',
+    heroEyebrow: 'أرسل هدية تبقى في القلب',
+    heroTitle: 'أهدِ بـ\nجمال،',
+    heroTitleEm: 'ومعنى.',
+    heroDesc: 'صمّم هدية رقمية من القلب، اختر المناسبة، اكتب رسالتك، وشارك الرابط — يُفتح كمظروف حقيقي.',
+    heroCta: 'أنشئ هدية',
+    scrollHint: 'اكتشف',
+    howEyebrow: 'كيف يعمل',
+    how: [
+      {title:'اختر المناسبة', desc:'عيد ميلاد أو زواج أو تخرج وغيرها — تأخذ هديتك شخصيتها وحركاتها الخاصة.'},
+      {title:'اكتب رسالتك', desc:'عبّر عمّا في قلبك ببضعة سطور. ابقَ مجهولاً أو وقّع باسمك — الخيار لك.'},
+      {title:'شارك الرابط', desc:'يُنشأ رابط فريد. يفتحه المُهدى إليه ليجد مظروفاً مختوماً وكشفاً متحركاً.'},
+    ],
+    modalStep1Title: 'ما هي المناسبة؟',
+    modalStep1Sub: 'ستُصمَّم هديتك حولها',
+    modalStep2Title: 'رسالتك',
+    modalStep2Sub: 'اجعلها تستحق',
+    modalStep3Title: 'جاهز للمشاركة',
+    modalStep3Sub: 'معاينة أو نسخ الرابط',
+    lblMessage: 'اكتب رسالتك',
+    lblName: 'اسمك',
+    lblAnon: 'البقاء مجهولاً',
+    btnNext: 'متابعة',
+    btnBack: 'رجوع',
+    btnPreview: 'افتح الهدية',
+    expiryNote: 'هذا الرابط ينتهي خلال 24 ساعة',
+    envHint: 'اضغط لفتح',
+    anonymous: 'مجهول',
+    from: 'من',
+    occasions: [
+      {id:'birthday', label:'عيد ميلاد', icon:'ti-cake'},
+      {id:'wedding', label:'زواج', icon:'ti-rings-wedding'},
+      {id:'graduation', label:'تخرج', icon:'ti-school'},
+      {id:'newbaby', label:'مولود جديد', icon:'ti-heart'},
+      {id:'newyear', label:'رأس السنة', icon:'ti-confetti'},
+      {id:'thank', label:'شكراً', icon:'ti-thumb-up'},
+    ],
+  }
+};
+
+// ─── State ────────────────────────────────────────────────────────────────────
+let lang = 'en';
+let selectedOccasion = null;
+let giftData = {};
+let generatedLink = '';
+let particleAnim = null;
+
+// ─── Lang ─────────────────────────────────────────────────────────────────────
+function chooseLang(l) {
+  lang = l;
+  applyLang();
+  document.getElementById('lang-screen').classList.add('out');
+  setTimeout(() => {
+    document.getElementById('lang-screen').style.display = 'none';
+    document.getElementById('app').classList.add('visible');
+  }, 700);
+}
+
+function toggleLang() {
+  lang = lang === 'en' ? 'ar' : 'en';
+  applyLang();
+}
+
+function applyLang() {
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = t.dir;
+  document.getElementById('nav-lang-btn').textContent = t.navLang;
+  document.getElementById('hero-eyebrow').textContent = t.heroEyebrow;
+  
+  const lines = t.heroTitle.split('\n');
+  document.getElementById('hero-title').innerHTML = lines.map((l,i) =>
+    i === lines.length-1 ? l + ' <em>' + t.heroTitleEm + '</em>' : l + '<br/>'
+  ).join('');
+  document.getElementById('hero-desc').textContent = t.heroDesc;
+  document.getElementById('hero-cta-text').textContent = t.heroCta;
+  document.getElementById('scroll-hint-text').textContent = t.scrollHint;
+  document.getElementById('how-eyebrow').textContent = t.howEyebrow;
+  renderHow();
+  renderSteps(1);
+  renderModalTexts();
+}
+
+function renderHow() {
+  const t = T[lang];
+  const el = document.getElementById('how-list');
+  el.innerHTML = t.how.map((h,i) => `
+    <div class="how-item">
+      <div class="how-num">0${i+1}</div>
+      <div class="how-text"><h3>${h.title}</h3><p>${h.desc}</p></div>
+    </div>
+  `).join('');
+}
+
+function renderSteps(active) {
+  const t = T[lang];
+  const labels = [t.modalStep1Title.split(' ')[0], t.lblMessage.split(' ')[0], t.modalStep3Title.split(' ')[0]];
+  function makeSteps(activeN) {
+    return [1,2,3].map((n,i) => {
+      const cls = n < activeN ? 'step done' : n === activeN ? 'step active' : 'step';
+      const numEl = n < activeN ? '<i class="ti ti-check" style="font-size:12px"></i>' : n;
+      const line = i < 2 ? '<div class="step-line"></div>' : '';
+      return `<div class="${cls}"><span class="step-num">${numEl}</span><span class="step-label">${labels[i]}</span></div>${line}`;
+    }).join('');
+  }
+  ['steps-1','steps-2','steps-3'].forEach((id,i) => {
+    const el = document.getElementById(id);
+    if(el) el.innerHTML = makeSteps(i+1);
+  });
+}
+
+function renderModalTexts() {
+  const t = T[lang];
+  setText('modal-step1-title', t.modalStep1Title);
+  setText('modal-step1-sub', t.modalStep1Sub);
+  setText('modal-step2-title', t.modalStep2Title);
+  setText('modal-step2-sub', t.modalStep2Sub);
+  setText('modal-step3-title', t.modalStep3Title);
+  setText('modal-step3-sub', t.modalStep3Sub);
+  setText('lbl-message', t.lblMessage);
+  setText('lbl-name', t.lblName);
+  setText('lbl-anon', t.lblAnon);
+  setText('btn-next-1-text', t.btnNext);
+  setText('btn-next-2-text', t.btnNext);
+  setText('btn-back-2-text', t.btnBack);
+  setText('btn-back-3-text', t.btnBack);
+  setText('btn-preview-text', t.btnPreview);
+  setText('expiry-note-text', t.expiryNote);
+  renderOccasions();
+}
+
+function setText(id, txt) {
+  const el = document.getElementById(id);
+  if(el) el.textContent = txt;
+}
+
+function renderOccasions() {
+  const t = T[lang];
+  const grid = document.getElementById('occasion-grid');
+  grid.innerHTML = t.occasions.map(o => `
+    <div class="occasion-card ${selectedOccasion===o.id?'selected':''}" onclick="selectOccasion('${o.id}')" tabindex="0" role="button" aria-pressed="${selectedOccasion===o.id}">
+      <i class="ti ${o.icon} occasion-icon" aria-hidden="true"></i>
+      <span class="occasion-label">${o.label}</span>
+    </div>
+  `).join('');
+}
+
+// ─── Modal flow ───────────────────────────────────────────────────────────────
+function openGiftModal() {
+  renderSteps(1);
+  renderModalTexts();
+  document.getElementById('gift-overlay').classList.add('open');
+  showStep(1);
+}
+
+function closeGiftModal() {
+  document.getElementById('gift-overlay').classList.remove('open');
+}
+
+function showStep(n) {
+  [1,2,3].forEach(i => {
+    document.getElementById('step-'+i).style.display = i===n ? 'block' : 'none';
+  });
+}
+
+function selectOccasion(id) {
+  selectedOccasion = id;
+  renderOccasions();
+}
+
+function goStep2() {
+  if(!selectedOccasion) { showToast(lang==='en'?'Please choose an occasion':'يرجى اختيار مناسبة'); return; }
+  renderSteps(2);
+  showStep(2);
+}
+
+function goStep1() { renderSteps(1); showStep(1); }
+
+function toggleAnon() {
+  const anon = document.getElementById('gift-anon').checked;
+  const nameInput = document.getElementById('gift-name');
+  nameInput.disabled = anon;
+  nameInput.style.opacity = anon ? '0.4' : '1';
+}
+
+function goStep3() {
+  const msg = document.getElementById('gift-message').value.trim();
+  if(!msg) { showToast(lang==='en'?'Please write a message':'يرجى كتابة رسالة'); return; }
+  const anon = document.getElementById('gift-anon').checked;
+  const name = anon ? T[lang].anonymous : (document.getElementById('gift-name').value.trim() || T[lang].anonymous);
+  
+  giftData = { occasion: selectedOccasion, message: msg, from: name, lang, ts: Date.now() };
+  generatedLink = buildLink(giftData);
+  
+  renderStep3Preview();
+  renderSteps(3);
+  showStep(3);
+}
+
+function buildLink(data) {
+  const encoded = btoa(encodeURIComponent(JSON.stringify(data)));
+  return window.location.href.split('?')[0] + '?gift=' + encoded;
+}
+
+function renderStep3Preview() {
+  const t = T[lang];
+  const occ = t.occasions.find(o => o.id === selectedOccasion);
+  document.getElementById('preview-icon').innerHTML = `<i class="ti ${occ.icon}" style="font-size:40px;color:var(--gold)"></i>`;
+  document.getElementById('preview-occasion-label').textContent = occ.label;
+  document.getElementById('preview-message').textContent = giftData.message;
+  document.getElementById('preview-from').textContent = t.from + ' — ' + giftData.from;
+  document.getElementById('share-link-text').textContent = generatedLink;
+  document.getElementById('expiry-note-text').textContent = t.expiryNote;
+}
+
+function copyLink() {
+  navigator.clipboard.writeText(generatedLink).then(() => {
+    const btn = document.getElementById('copy-btn');
+    btn.classList.add('copied');
+    btn.innerHTML = '<i class="ti ti-check"></i>';
+    showToast(lang==='en'?'Link copied!':'تم نسخ الرابط!');
+    setTimeout(() => { btn.classList.remove('copied'); btn.innerHTML='<i class="ti ti-copy"></i>'; }, 2000);
+  });
+}
+
+// ─── Gift viewer ──────────────────────────────────────────────────────────────
+function previewGift() {
+  openGiftViewer(giftData);
+}
+
+function openGiftViewer(data) {
+  const t = T[data.lang] || T[lang];
+  const occ = t.occasions.find(o => o.id === data.occasion) || t.occasions[0];
+  
+  document.getElementById('env-hint').textContent = t.envHint;
+  document.getElementById('gift-occ-name').textContent = occ.label;
+  document.getElementById('gift-occ-art').innerHTML = `<i class="ti ${occ.icon}" aria-hidden="true"></i>`;
+  document.getElementById('gift-msg').textContent = data.message;
+  document.getElementById('gift-from-line').textContent = t.from + ' — ' + data.from;
+
+  // reset state
+  document.getElementById('env-flap').classList.remove('open');
+  document.getElementById('env-seal').classList.remove('gone');
+  document.getElementById('envelope-wrap').style.display = 'flex';
+  document.getElementById('gift-content').classList.remove('reveal');
+
+  buildViewerBg(data.occasion);
+  
+  document.getElementById('gift-viewer').classList.add('open');
+  startParticles(data.occasion);
+}
+
+function buildViewerBg(occasion) {
+  const bg = document.getElementById('viewer-bg');
+  bg.innerHTML = '';
+  
+  const colors = {
+    birthday:['#FF6B6B','#FFD93D','#6BCB77','#4D96FF','#FF922B','#CC5DE8'],
+    wedding:null,
+    graduation:null,
+    newbaby:['#FFB5E8','#AFF8D8','#B5DEFF','#FFCFDF'],
+    newyear:null,
+    thank:null
+  };
+
+  if(occasion==='birthday') {
+    const c = colors.birthday;
+    for(let i=0;i<20;i++) {
+      const el = document.createElement('div');
+      el.className = 'bday-shape';
+      const size = 6+Math.random()*10;
+      el.style.cssText = `
+        left:${Math.random()*100}%;bottom:-10px;
+        width:${size}px;height:${size}px;
+        background:${c[Math.floor(Math.random()*c.length)]};
+        animation-duration:${4+Math.random()*6}s;
+        animation-delay:${Math.random()*5}s;
+        border-radius:${Math.random()>0.5?'50%':'2px'};
+        transform:rotate(${Math.random()*360}deg);
+      `;
+      bg.appendChild(el);
+    }
+  } else if(occasion==='wedding') {
+    for(let i=0;i<18;i++) {
+      const el = document.createElement('div');
+      el.className = 'petal';
+      el.style.cssText = `
+        left:${Math.random()*100}%;top:-20px;
+        animation-duration:${6+Math.random()*8}s;
+        animation-delay:${Math.random()*6}s;
+        transform:rotate(${Math.random()*360}deg);
+        opacity:${0.3+Math.random()*0.4};
+      `;
+      bg.appendChild(el);
+    }
+  } else if(occasion==='graduation') {
+    for(let i=0;i<24;i++) {
+      const el = document.createElement('i');
+      el.className = 'ti ti-star grad-star';
+      el.setAttribute('aria-hidden','true');
+      el.style.cssText = `
+        left:${Math.random()*100}%;top:${Math.random()*100}%;
+        animation-duration:${2+Math.random()*3}s;
+        animation-delay:${Math.random()*4}s;
+        font-size:${12+Math.random()*16}px;
+      `;
+      bg.appendChild(el);
+    }
+  }
+}
+
+function openEnvelope() {
+  document.getElementById('env-flap').classList.add('open');
+  document.getElementById('env-seal').classList.add('gone');
+  setTimeout(() => {
+    document.getElementById('envelope-wrap').style.transition = 'opacity 0.5s,transform 0.5s';
+    document.getElementById('envelope-wrap').style.opacity = '0';
+    document.getElementById('envelope-wrap').style.transform = 'scale(0.9)';
+    setTimeout(() => {
+      document.getElementById('envelope-wrap').style.display = 'none';
+      document.getElementById('gift-content').classList.add('reveal');
+      burstParticles();
+    }, 500);
+  }, 900);
+}
+
+// ─── Particle canvas ──────────────────────────────────────────────────────────
+let particles = [];
+let animFrame = null;
+
+function startParticles(occasion) {
+  const canvas = document.getElementById('particle-canvas');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  particles = [];
+  if(animFrame) cancelAnimationFrame(animFrame);
+  loop(occasion);
+}
+
+function burstParticles() {
+  const W = window.innerWidth, H = window.innerHeight;
+  for(let i=0;i<80;i++) {
+    particles.push({
+      x: W/2, y: H/2,
+      vx: (Math.random()-0.5)*14,
+      vy: (Math.random()-1.5)*12,
+      r: 2+Math.random()*5,
+      alpha: 1,
+      color: ['#C9A96E','#E8D5A3','#fff','#FBF7F0'][Math.floor(Math.random()*4)],
+      gravity: 0.25
+    });
+  }
+}
+
+function loop() {
+  const canvas = document.getElementById('particle-canvas');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles = particles.filter(p => p.alpha > 0.01);
+  for(const p of particles) {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += p.gravity;
+    p.alpha *= 0.96;
+    ctx.globalAlpha = p.alpha;
+    ctx.fillStyle = p.color;
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  animFrame = requestAnimationFrame(loop);
+}
+
+// ─── Toast ────────────────────────────────────────────────────────────────────
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+// ─── URL gift detection ───────────────────────────────────────────────────────
+function checkUrlGift() {
+  const params = new URLSearchParams(window.location.search);
+  const raw = params.get('gift');
+  if(!raw) return;
+  try {
+    const data = JSON.parse(decodeURIComponent(atob(raw)));
+    // Check 24h expiry
+    if(Date.now() - data.ts > 86400000) {
+      document.getElementById('app').classList.add('visible');
+      setTimeout(() => showToast(data.lang==='ar'?'انتهت صلاحية هذا الرابط':'This gift link has expired'), 800);
+      return;
+    }
+    lang = data.lang || 'en';
+    applyLang();
+    document.getElementById('app').classList.add('visible');
+    setTimeout(() => openGiftViewer(data), 600);
+  } catch(e) {
+    document.getElementById('app').classList.add('visible');
+  }
+}
+
+// ─── Close viewer on Escape ───────────────────────────────────────────────────
+document.addEventListener('keydown', e => {
+  if(e.key==='Escape') {
+    document.getElementById('gift-viewer').classList.remove('open');
+    if(animFrame) cancelAnimationFrame(animFrame);
+  }
+});
+document.getElementById('gift-viewer').addEventListener('click', function(e) {
+  if(e.target === this) {
+    this.classList.remove('open');
+    if(animFrame) cancelAnimationFrame(animFrame);
+  }
+});
+
+// ─── Init ─────────────────────────────────────────────────────────────────────
+window.addEventListener('resize', () => {
+  const c = document.getElementById('particle-canvas');
+  if(c) { c.width=window.innerWidth; c.height=window.innerHeight; }
+});
+
+checkUrlGift();
+</script>
+</body>
+</html>
